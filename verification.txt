@@ -1,0 +1,5 @@
+28672 conditional Fubini and fixed-witness comparisons; moving witness tested
+4595 weighted dyadic incidence prunings, including all nonempty 3 by 4 graphs
+9360 dyadic point, slope, intercept and tube incidences with signed slopes
+29172 finite-slice cases and 18200 strict grid-exponent comparisons
+PASS. Finite checks only. No formal or independent verification is asserted.

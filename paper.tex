@@ -1,0 +1,552 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cardc}{\mathfrak c}
+\newcommand{\covM}{\operatorname{cov}(\mathcal M)}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\dm}{\dim_{\mathrm H}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\supp}{\operatorname{spt}}
+\newcommand{\con}{\operatorname{Con}}
+\hypersetup{pdftitle={Independence of the Davies projection example at a fixed continuum},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Independence of the Davies projection example\\ at a fixed continuum\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+The existence of a planar set of Hausdorff dimension one whose orthogonal projections all have dimension zero is independent of ZFC, even with the continuum fixed at $\aleph_2$. This answers a question of Slaman. In a random real extension, every arbitrary set admits a family of sequences of Frostman measures, of size at most the ground model continuum, such that each Borel superset carries an entire sequence. Over a ground model satisfying CH, this gives optimal projection dimension in all but $\aleph_1$ members of one fixed family of $\aleph_2$ directions. Every analytic subset of the exceptional directions satisfies the Ren--Wang bound. The exceptional set itself can have full outer length. In the opposite direction, under $\covM=\cardc$ we construct a dense rational vector subspace of any prescribed positive Hausdorff dimension up to $n$ in $\R^n$ whose images under all local smooth submersions simultaneously have the least possible dimension.
+
+\section{Two models with the same continuum}
+
+Can a set of dimension one lose its entire dimension in every direction? Write $\dm$ for Hausdorff dimension, $\HH^s$ for Hausdorff outer measure, and $\pi_\theta x=x\cdot(\cos\theta,\sin\theta)$ for projection in direction $\theta\in[0,\pi)$. Consider the sentence
+\[
+ \D:\quad \exists E\subseteq\R^2\quad
+          \dm E=1\quad\text{and}\quad
+          (\forall\theta\in[0,\pi))\ \dm\pi_\theta E=0 .
+\]
+Marstrand's theorem \cite{marstrand} excludes analytic examples. Davies \cite{davies} proved $\D$ under the continuum hypothesis. Slaman asks in \cite[Problem 7.1]{tiany} whether ZFC proves $\D$. The quantifier over \emph{all} directions will matter even for sets with no regularity.
+
+\begin{theorem}\label{th:ind}
+If ZFC is consistent, so are both
+\[
+ \mathrm{ZFC}+\cardc=\aleph_2+\D\qquad\text{and}\qquad
+ \mathrm{ZFC}+\cardc=\aleph_2+\neg\D ,
+\]
+where $\cardc=2^{\aleph_0}$. The same holds with $\aleph_2$ replaced by any fixed $\aleph_k$ for finite $k\ge2$.
+\end{theorem}
+
+Here is a more precise contrast. In statements involving Lebesgue measure of arbitrary images we use outer measure, denoted by a superscript star.
+
+\newpage
+\begin{theorem}\label{th:contrast}
+Start with GCH and add $\kappa=\aleph_k$ reals, $2\le k<\omega$.
+\begin{enumerate}
+\item In the product measure algebra extension there is a single set $T$ of $\kappa$ directions with the following property. For every $E\subseteq\R^2$, writing $d=\dm E$, all but at most $\aleph_1$ directions in $T$ satisfy
+\[
+        \dm\pi_\theta E=\min\{d,1\},\qquad
+        \Leb^{1,*}(\pi_\theta E)>0\quad\text{if }d>1.
+\]
+Every set of at most $\aleph_1$ directions admits a common counterexample of dimension one with projection dimension zero in those directions. The least cardinality of a family providing at least one dimension-preserving direction for every planar set of dimension one is $\aleph_2$.
+\item In the Cohen extension, for each $0<d\le2$ there is a dense $\Q$-vector subspace $E$ of $\R^2$ of dimension $d$ in the Hausdorff sense such that for every $\theta$
+\[
+             \dm\pi_\theta E=\max\{0,d-1\},\qquad
+             \Leb^{1,*}(\pi_\theta E)=0 .
+\]
+The same dimension and nullity conclusions hold for the distance set of $E$ and every pinned distance set from a point in the plane.
+\end{enumerate}
+Both extensions have continuum $\kappa$.
+\end{theorem}
+
+The two extreme values in this theorem follow from elementary inequalities. Projection is Lipschitz, and $E$ lies in a rotated copy of $\pi_\theta E\times\R$, of dimension at most $\dm\pi_\theta E+1$. For arbitrary $A\subseteq\R^m$ the estimate
+\[
+                     \dm(A\times\R^j)\le \dm A+j                    \tag{1}
+\]
+follows by covering the product of a ball of radius $r<1$ with a bounded box by $O(r^{-j})$ balls of comparable radius and taking a countable union over boxes.
+
+Walsberg \cite{walsberg} also asks about a planar set of dimension two with null projections in every direction and the role of CH. Theorem~\ref{th:contrast} gives independence for that assertion as well. His broader question about the almost-everywhere theorem requires a distinction. In our random model there is a set of dimension one for which both the zero-dimensional directions and the dimension-preserving directions have full outer length. Thus the failure of $\D$ there coexists with failure of the almost-everywhere statement for arbitrary sets.
+
+
+\subsection*{What replaces a measure on the set}
+
+Frostman's lemma for Borel sets supplies a probability measure $\mu$ with $\mu(B(x,r))\le C r^a$ for any positive $a$ below the dimension. Call such a probability an $a$-Frostman measure. An arbitrary set of positive dimension may have no compact subset of positive dimension. Nevertheless, its Borel supersets all have large dimension. The issue is to prepare the measures \emph{before} seeing the superset.
+
+\begin{theorem}\label{th:family}
+Let $V$ be the ground model, $\lambda=(2^{\aleph_0})^V$, and force with the measure algebra adding $\kappa>\lambda$ random reals. In the extension, let $E\subseteq\R^n$ be arbitrary, with $d=\dm E>0$. Fix positive exponents $a_j<d$ increasing to $d$. There is a family
+\[
+            \mathcal F=\{(\mu_{\xi,j})_{j\ge1}:\xi\in J\},
+                     \qquad |J|\le\lambda ,
+\]
+of sequences of compactly supported $a_j$-Frostman probability measures such that
+\[
+   \text{for every Borel }B\supseteq E\text{ there is }\xi\in J
+             \text{ with }\mu_{\xi,j}(B)=1\text{ for every }j.       \tag{2}
+\]
+All the sequences may be coded in one intermediate extension by at most $\lambda$ of the random reals.
+\end{theorem}
+
+For a given direction take $B$ to be the inverse image of a Borel hull of the projection. A loss of dimension has to occur for every measure in at least one sequence. This gives quantitative information in addition to existence of good directions.
+
+\begin{theorem}\label{th:sharp}
+In the extension of Theorem~\ref{th:family}, let $E\subseteq\R^2$ have Hausdorff dimension $d$.
+\begin{enumerate}
+\item For $0\le s<\min\{d,1\}$ the set
+\[
+               \{\theta:\dm\pi_\theta E\le s\}
+\]
+is covered by at most $\lambda$ Borel sets each of Hausdorff dimension at most $\max\{0,2s-d\}$.
+\item If $d>1$, the directions with $\Leb^{1,*}(\pi_\theta E)=0$ are covered by at most $\lambda$ Borel sets each of dimension at most $2-d$.
+\end{enumerate}
+In each assertion the same dimension bound holds for every analytic subset of the indicated set of directions.
+\end{theorem}
+
+The exponents come from the projection theorems of Ren and Wang \cite{rw} and Falconer \cite{falconer}. We include the passage to measures, in particular the discretization needed when the full-measure subset can change with the direction. Only the elementary energy argument of Section~\ref{sec:ordinary} is needed for the negative answer to Slaman.
+
+\subsection*{Previous work and the two arguments}
+
+Davies's paper on projections is \cite{davies}. The 2026 question \cite{tiany} lists a different Davies paper in its bibliography. Lutz and Stull \cite{ls} obtain projection results by effective dimension, including a packing dimension bound without analyticity. Richter \cite[Theorem B]{richter} obtains coanalytic examples under $V=L$ realizing the planar profile $1+s\mapsto s$ for all $0\le s\le1$. Fiedler and Stull \cite{fs} study universal direction sets for classes with regularity assumptions. We compute the least cardinal of a universal direction set for arbitrary sets in our random model. We address the consistency of the absence of \emph{any} Davies example and give a different sufficient hypothesis for existence. Our construction in Section~\ref{sec:grid} works simultaneously for all target dimensions and all local $C^1$ submersions. It imposes algebraic closure under rational linear combinations and makes no definability claim.
+
+On the forcing side our argument uses the intermediate model and conditional distribution method of Larson, Neeman and Shelah \cite{lns}. They study universally measurable sets and obtain a decomposition into ground model continuum many Borel sets. Here $E$ is completely arbitrary. We close the intermediate model under witnesses that $E$ misses a proposed containment. Given a condition forcing a random Borel set to contain $E$, the points covered with conditional probability one form an intermediate Borel set containing all of $E$. Fubini interchanges the two probability measures. This is why the conclusion concerns measures carried by supersets in (2).
+
+On the construction side a residual set of small dimension supplies the targets. To keep the dimension of the source large we must sometimes choose a point outside another residual set. We excise a cover of the latter and show that all the required inverse images remain residual on the support of the remaining volume. This step uses estimates on slices of the excised balls.
+
+\section{Borel supersets in a random extension}\label{sec:hulls}
+
+\subsection{The measure algebra}
+
+We give the forcing details, using the usual Boolean values and maximum principle as in \cite{jech}. For an index set $I$ let $\Omega_I=(2^\omega)^I$ carry product fair-coin measure. Use the product $\sigma$-algebra, so every event depends on countably many coordinates. The forcing $\BA_I$ consists of positive events modulo null sets, ordered by inclusion modulo null sets. We include zero when using it as a complete Boolean algebra. Pairwise disjoint positive elements are countable by finite additivity and the bound on total mass. This countable chain condition preserves cardinals.
+
+We use the following facts about random forcing \cite[Section 2]{lns}. A name for a real is read by a ground model Borel function of countably many coordinates. Indeed take representatives of the Boolean values of the bits. Borel functions and tests on such reals are interpreted by composition and inverse image, modulo null sets. This follows by induction on Borel codes. For $I\subseteq\kappa$ in $V$ the forcing factors as
+\[
+          \BA_\kappa \ \simeq\ \BA_I * \dot{\BA}_{\kappa\setminus I},
+\]
+where the second measure algebra is computed in the intermediate model. This is the measure algebra factorization by sections and Fubini \cite[Theorem 2.5]{lns}. In particular, over the intermediate model a remaining coordinate avoids every null Borel set coded there. Throughout, a Borel set from an intermediate model is reinterpreted by its code, including on new points.
+
+For specificity, in each countable Borel class we can use real parameters with a fixed Borel evaluation relation in the parameter and point. Start with enumerations of basic open sets and iterate complementation and countable unions along countable ordinals. At a limit, countably many lower ranks suffice, with their indices included in the code. Invalid syntactic choices may be assigned the empty set. This supplies total parametrizations covering all Borel sets, indexed by $\alpha<\omega_1$, with each evaluation Borel. We will also use absoluteness of inclusion between two coded Borel sets. Noninclusion is nonemptiness of a coded Borel difference. Its standard representation as the projection of a closed set reduces emptiness to well-foundedness of a countable tree, preserved by the ground model rank function.
+
+
+\subsection{Keeping witnesses in the intermediate model}
+
+Fix a name $\dot E$ for a subset of $\R^n$. All choices of supports in the next lemma are made in $V$. By a name supported on $I$ for a point or a code we mean a Borel reading as above using only the coordinates in $I$.
+
+\begin{lemma}\label{lem:witness}
+There is $I\subseteq\kappa$ of size at most $\lambda$, containing any prescribed set of at most $\lambda$ coordinates in $V$, with the following property. After forcing on $I$, write $M=V[G_I]$. For every Borel set $H$ coded in $M$, over $M$ either the remaining forcing forces $\dot E\subseteq H$, or there is a point $x$ in $M$ such that it forces $x\in\dot E\setminus H$.
+\end{lemma}
+\begin{proof}
+Starting with the prescribed coordinates, construct an increasing continuous chain $I_\alpha$, $\alpha<\omega_1$, each of size at most $\lambda$. Given $I_\alpha$, consider all the countable ranks and all Borel readings of codes supported on $I_\alpha$. There are at most $\lambda$ choices since $\lambda^{\aleph_0}=\lambda$ in $V$. For each resulting name $\dot H$ form the Boolean value in the full algebra
+\[
+                   b=\|\,\dot E\setminus\dot H\ne\varnothing\,\|.
+\]
+By the maximum principle choose a name $\dot x$ for a point with
+\[
+                     b\le\|\,\dot x\in\dot E\setminus\dot H\,\|.
+\]
+Use an arbitrary point off $b$. Put countable supports for both $b$ and $\dot x$ into $I_{\alpha+1}$ for every choice considered.
+
+Let $I=\bigcup_{\alpha<\omega_1}I_\alpha$. Its size is at most $\lambda$. Every countable support in $V$ contained in $I$ occurs inside some $I_\alpha$. A code in $M$ has such a reading and its rank can be taken to be a fixed countable ordinal of $V$, since $\omega_1$ is preserved. Thus the relevant Boolean value has been decided by $G_I$. If true, the witness has also been evaluated in $M$. This proves the alternative in the quotient forcing.
+\end{proof}
+
+The role of $b$ is essential. Knowing only that a point of $M$ belongs to $E$ for the actual tail of the generic would give no control over its membership when that tail varies.
+
+\begin{lemma}\label{lem:cover}
+Use the intermediate model in Lemma~\ref{lem:witness}. In the full extension, for every Borel $B\supseteq E$ there is a Borel $H$ coded in $M$ such that $E\subseteq H$ and
+\[
+               \mu(H\setminus B)=0
+       \quad\text{for every Borel probability $\mu$ coded in $M$}.     \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+Choose a countable rank parametrization for $B$, a tail name for the code, and a condition $p$ in the actual tail generic forcing $\dot E\subseteq\dot B$. Work in $M$. The condition and code are read on a common countable set of tail coordinates. Let $(S,\nu)$ be the product probability space on those coordinates conditioned on a positive representative of $p$. Write $B_z$ for the set evaluated from the code at $z\in S$. The relation $x\in B_z$ is Borel in $(x,z)$. Thus
+\[
+                 H=\{x:\nu\{z:x\in B_z\}=1\}                       \tag{4}
+\]
+is a Borel set coded in $M$.
+
+If the second alternative of Lemma~\ref{lem:witness} held for $H$, the fixed witness $x$ would be outside $H$ and forced into $\dot E$. Under $p$ it would be forced into $\dot B$, giving probability one in (4), a contradiction. Hence the first alternative holds. This is the step giving inclusion even for the new points of $E$.
+
+For each probability $\mu$ in $M$, Fubini in $M$ gives
+\[
+     \int_S\mu(H\setminus B_z)\,d\nu(z)
+       =\int_H \nu\{z:x\notin B_z\}\,d\mu(x)=0 .
+\]
+The left integrand is Borel. Its zero test is forced by $p$ and holds in the actual extension. This applies separately to every such $\mu$. No uncountable union of null events is used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:family}]
+Include supports for the real $d$ and the sequence $(a_j)$ when choosing $I$. The intermediate model has continuum $\lambda$, since all real names there admit Borel readings on countable subsets of $I$ and the ground model reals persist. Take as $\mathcal F$ all sequences coded there satisfying the compact support and Frostman requirements there. These requirements persist. Compact support is witnessed by a closed bounded box of mass one, and one can check the ball estimates on rational centers and radii and then approximate from outside.
+
+For any $B$ as in (2), take $H$ from Lemma~\ref{lem:cover}. In $M$ the Hausdorff dimension of $H$ is at least $d$. Otherwise at a rational exponent strictly below $d$ there would be coded countable covers by open balls of arbitrarily small total cost, still covering the reinterpreted $H$ by absoluteness of Borel inclusion. This would contradict $E\subseteq H$ in the extension. In $M$ apply Frostman's lemma for Borel sets \cite{mattila} to $H$ at each $a_j$, choosing compactly supported probabilities of full mass on $H$. The resulting sequence belongs to $\mathcal F$ and (3) gives (2).
+\end{proof}
+
+A useful feature of (3) is that $B$ can be chosen using parameters from the entire extension. The support $I$ is determined before those parameters are specified.
+
+\subsection{Old sets in a further random extension}
+
+\begin{lemma}\label{lem:old}
+Let $X\subseteq\R^n$ be any set in a ground model. In a random extension the set of its old points has the same Hausdorff dimension and Lebesgue outer measure.
+\end{lemma}
+\begin{proof}
+Ground model covers give the upper bounds. Suppose a condition forces a drop of dimension below a rational $a<\dm X$. Strengthen it if needed and choose a name for a sequence of covers witnessing zero $\HH^a$-measure, with costs and diameters tending to zero. Their intersection of unions gives a random Borel hull as in (4). The old Borel set $H$ of (4) contains $X$ because each fixed $x\in X$ is forced into that hull. Choose in the ground model a Frostman probability of exponent strictly above $a$ giving full mass to $H$. The Fubini argument in (3) forces full mass on a set of zero $\HH^a$-measure, which contradicts the ball bound.
+
+For outer measure, a condition forcing an open cover of measure below a fixed $c<\Leb^{n,*}(X)$ would yield $H\supseteq X$ by (4) with $\Leb^n(H)\le c$, by Tonelli. This includes the case of infinite outer measure by taking finite $c$.
+\end{proof}
+
+
+\section{A fixed set of projections for arbitrary sets}\label{sec:ordinary}
+
+\subsection{The measure calculation}
+We include the classical projection argument to specify the null sets which a fresh coordinate must avoid. Write $\Gr(n,m)$ for the Grassmannian of $m$-dimensional linear subspaces, $1\le m<n$, with rotation-invariant probability $\gamma$. Let $P_L$ denote orthogonal projection onto $L$, and $(P_L)_\#\mu$ its pushforward, the measure of a set being the mass of its preimage.
+
+\begin{lemma}\label{lem:energy}
+Let $\mu$ be a compactly supported $a$-Frostman probability in $\R^n$.
+For $\gamma$-almost every $L$, any Borel set carrying full mass of $(P_L)_\#\mu$ has dimension at least $\min\{a,m\}$. For $a>m$ the projected measure has a square-integrable density for almost every $L$. The excluded subspaces can be covered by a Borel null set coded from the data.
+\end{lemma}
+\begin{proof}
+For $v\ne0$ and $r>0$,
+\[
+      \gamma\{L: |P_L v|\le r\}
+           \le C_n\min\{1,(r/|v|)^m\}.                           \tag{5}
+\]
+Indeed, for a uniformly rotated unit vector the first $m$ components have bounded density near zero, by the sphere area formula. Away from a neighborhood of zero increase the constant.
+
+The $b$-energy $I_b(\mu)=\iint |x-y|^{-b}\,d\mu(x)d\mu(y)$ is finite for $0<b<a$ by summing the ball estimates over dyadic annuli. For $b<m$, integrating (5) gives
+\[
+       \int I_b((P_L)_\#\mu)\,d\gamma(L)\le C_{n,b} I_b(\mu).
+\]
+A measure of finite $b$-energy gives zero mass to every Borel set of dimension less than $b$. Indeed the potential $\int |x-y|^{-b}\,d\mu(y)$ is finite almost everywhere. On each sublevel set of the potential, the restricted measure has a $b$-power ball bound, by centering intersecting balls at a point of the sublevel set and doubling their radii. Apply this argument to projected measures for rational $0<b<\min\{a,m\}$.
+
+For $a>m$, convolve the projected measure on $L$ with the normalized indicator of a ball of radius $r$ in $L$. The squared $L^2$ norm of the convolution is bounded by
+\[
+       C_m r^{-m}\iint {\bf1}_{\{|P_L(x-y)|\le 2r\}}\,d\mu(x)d\mu(y).
+\]
+The integral of this expression over $L$ is at most $C_n I_m(\mu)$ by (5). Fatou along $r=2^{-k}$ gives a finite lower limit almost everywhere. An $L^2$-weakly convergent subsequence then supplies a density, since the convolutions converge against continuous test functions. The bounds used to exclude directions are countably many Borel integral and lower limit tests. They are absolute on reinterpretation of their codes, by simple function approximation.
+\end{proof}
+
+\subsection{Choosing the projections first}
+In the random extension fix a ground model Borel map from the fair-coin space to $\Gr(n,m)$ with law $\gamma$ and apply it to each coordinate. Equivalently, generate an $n$ by $m$ matrix of independent standard Gaussian entries and take its column span, with an arbitrary convention on the null set of rank failure. Call the resulting subspaces $L_i$, $i<\kappa$. They are pairwise distinct by the absence of atoms and the product law for each pair.
+
+\begin{proposition}\label{prop:random}
+For every $E\subseteq\R^n$ with $d=\dm E$, all but at most $\lambda$ of these subspaces satisfy
+\[
+       \dm P_{L_i} E=\min\{d,m\},\qquad
+       \Leb^{m,*}(P_{L_i} E)>0\quad\text{if }d>m .
+\]
+\end{proposition}
+\begin{proof}
+The case $d=0$ is immediate, with the convention $\dm\varnothing=0$. Otherwise use the intermediate model of Theorem~\ref{th:family}. For each $i\notin I$, $L_i$ avoids every exceptional null set of Lemma~\ref{lem:energy} associated to a measure in the family. This uses randomness over the intermediate model, separately for each coded test.
+
+Every set $A$ has a Borel superset of the same Hausdorff dimension. Take the intersection of open covers of arbitrarily small cost at a sequence of positive exponents decreasing to $\dm A$ from above. If $A$ is outer null in its ambient space one can further intersect with a Borel null hull. Apply this to $P_{L_i}E$ and pull the resulting Borel set back by $P_{L_i}$. By (2) all measures of one sequence give full mass to this preimage. Lemma~\ref{lem:energy} proves the dimension lower bound on letting $a_j$ tend to $d$. When $d>m$ the null hull is impossible by absolute continuity for any $a_j>m$. The opposite dimension bound follows from Lipschitz continuity.
+\end{proof}
+
+One may take $n=2,m=1$ to obtain $\neg\D$. For that conclusion alone even the density part of Lemma~\ref{lem:energy} is unnecessary. In higher dimensions a subfamily of $\lambda^+$ of the coordinate $m$-planes works for all sets at once whenever $\kappa\ge\lambda^+$. The exceptional indices may depend on the set.
+
+\subsection{How many directions are needed?}
+
+For the rest of this section the ground model satisfies CH. We record first the classical short construction under CH. Let $G\subseteq\R$ be a dense $G_\delta$ of dimension zero, obtained by covering the rationals by open intervals of arbitrarily small $1/j$-cost and intersecting over $j$ with costs tending to zero. Enumerate the directions as $\theta_\alpha$ and the Borel sets in the plane of dimension less than one as $B_\alpha$, for $\alpha<\omega_1$. At stage $\alpha$ choose
+\[
+                 x_\alpha\in
+         \bigcap_{\beta\le\alpha}\pi_{\theta_\beta}^{-1}G
+                        \ \setminus B_\alpha .
+\]
+Indeed the intersection meets every line parallel to any fixed vector not orthogonal to the countably many directions used, by the Baire theorem on each line. Its projection perpendicular to that vector is onto, so its dimension is at least one. The chosen set escapes every $B_\alpha$ and in each direction its projection is contained in $G$ together with a countable set. This proves $\D$, using (1) for the upper bound.
+
+Now let $S$ be any set of at most $\aleph_1$ directions in the final random extension. A name for a listing of $S$ of length at most $\omega_1$ uses at most $\aleph_1$ coordinates, by taking countable supports for each entry. More explicitly, one can take an $\omega_1$-sequence with repetitions for nonempty $S$ and extend the name arbitrarily away from a condition giving the listing. The intermediate extension on these coordinates satisfies CH and contains the listing. Form a Davies set there. Lemma~\ref{lem:old} in the remaining random extension preserves its dimension and the zero dimensions of its old projections in $S$. This proves the lower bound $\aleph_2$ for the cardinal in Theorem~\ref{th:contrast}. Any $\aleph_2$ of the coordinate directions suffice by Proposition~\ref{prop:random}.
+
+
+Apply this construction just to the ground model directions. These old directions have full outer length by Lemma~\ref{lem:old}. The dimension-preserving directions for the old Davies set also have full outer length in the extension. In fact every positive-length Borel set contains more than $\aleph_1$ members of the coordinate family. To see this, a set of $\kappa$ independent coordinate directions, even after removing at most $\aleph_1$, meets each positive Borel set. Otherwise take a condition forcing the counterexample and a countable support for the code of the positive set. Include also the condition and supports of an $\omega_1$-listing of the removed indices, using the countable chain condition for ordinal names. Over this intermediate extension a remaining coordinate has positive probability of lying in the Borel set, contradicting the condition. Here $\kappa>\aleph_1$. This argument proves the claimed full outer lengths, since a set of less than full outer length misses a positive Borel set.
+
+This example also shows that the bound $\aleph_1$ on the size of the family (2) is sharp under CH in the ground model. With countably many sequences, the exceptional Borel null sets of Lemma~\ref{lem:energy} could be combined into one null set in the extension. This contradicts the full outer length of the old zero-dimensional directions.
+
+\section{The size of analytic sets of exceptional directions}\label{sec:rw}
+
+\subsection{A measure version of the sharp projection estimate}
+For a probability $\rho$ on a Euclidean space put
+\[
+         D(\rho)=\inf\{\dm B:B\text{ Borel},\ \rho(B)=1\}.
+\]
+The infimum is attained by a countable intersection. For $s\ge0$ the test $D(\rho)\le s$ is Borel in $\rho$. Indeed for every rational $u>s$ and integer $k\ge1$ require a finite union of rational open balls of total diameter-to-the-$u$ cost less than $2^{-k}$ carrying mass greater than $1-2^{-k}$. Full mass on a set of dimension at most $s$ gives these approximations by truncating countable covers. Conversely for each $u$ the limsup of the unions has full mass and zero $\HH^u$-measure. Intersect over $u$. In particular the direction tests below are Borel since the pushforward depends weakly continuously on the direction.
+
+\begin{lemma}\label{lem:sharp}
+Let $\mu$ be a compactly supported $a$-Frostman probability on the plane, $0<a\le2$. If $0\le s<\min\{a,1\}$, then
+\[
+          \dm\{\theta:D((\pi_\theta)_\#\mu)\le s\}
+                         \le \max\{0,2s-a\}.                    \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+We give details since a full-measure carrier for the projected probability may depend on $\theta$. We use the discretized theorem of Ren and Wang \cite[Definitions 1.3, 2.3 and 3.1, Theorem 4.1]{rw}. For dyadic $\delta$ a family $\mathcal A$ of dyadic $\delta$-squares is a $(\delta,b,C)$-set if every ball of radius $\delta\le r\le1$ meets at most $Cr^b|\mathcal A|$ of its squares. A dyadic tube is the union of the lines $y=v x+w$ whose parameters $(v,w)$ belong to one dyadic $\delta$-square, with $|v|\le1$. Apply the square definition to the parameter squares of a tube family.
+
+Here is the form used below. Suppose that $\mathcal P$ is a $(\delta,a,\delta^{-\eta})$-set of squares in $[0,1)^2$, and to each square are assigned $M$ tubes meeting it, a $(\delta,b,\delta^{-\eta})$-set with $0<b\le1$. For each $\ee>0$, with $\eta=\eta(\ee,a,b)>0$ and all sufficiently small $\delta$, the union $\mathcal T$ of the assigned families satisfies
+\[
+             |\mathcal T|\ \gtrsim_{\ee,a,b}\
+             M\delta^{-\min\{a,(a+b)/2,1\}+\ee}.              \tag{7}
+\]
+All squares can be taken half open. The notation $\lesssim$ permits a constant independent of the scale.
+
+Suppose (6) fails. In a rotated chart, projections can be written as $(x,y)\mapsto y-vx$, with $v$ in a closed subinterval of $(-1,1)$, up to a nonzero scalar factor. Finitely many such charts suffice and the parameter changes are bi-Lipschitz there. By Frostman's lemma we may take a $b$-Frostman probability $\nu$ on exceptional parameters with $b>\max\{0,2s-a\}$. Translate and dilate $\mu$ into $[0,1)^2$. Choose rational $u$ and $\ee>0$ with
+\[
+           s<u<\min\{a,(a+b)/2,1\}-\ee .
+\]
+
+For any large $N$ and every such $v$ take a finite family of dyadic intervals of lengths at most $2^{-N}$ whose total $u$-cost is at most one and whose preimage covers more than half of $\mu$. This follows from $D\le s$ by replacing each sufficiently short interval by at most three dyadic intervals of comparable size, starting with arbitrarily small cost. Use the first family in a fixed enumeration that works. The choice is Borel by integration of the incidence indicators. We can work on the Borel exceptional set of full $\nu$-mass.
+
+Write $m_k(v)$ for the mass covered at length $2^{-k}$. Summing the integrals of these masses over $k\ge N$ gives at least $1/2$, so at some $k\ge N$ we have
+\[
+                  \int m_k(v)\,d\nu(v)\ge c k^{-2}
+\]
+for an absolute $c>0$. Put $\delta=2^{-k}$. In each dyadic slope interval $J$ of length $\delta$ of positive weight $w_J=\nu(J)$, choose a representative $v_J$ with $m_k(v_J)$ at least half the conditional average. For every selected length-$\delta$ interval $K$ at $v_J$ use the tube with parameter square $J\times K$. There are at most $\delta^{-u}$ tubes per $J$.
+
+
+Write $h_p=\mu(p)$ for the weights of dyadic point squares. Join $p$ to $J$ when a tube chosen for $J$ meets $p$. The sum of $h_p w_J$ over joined pairs is at least $c k^{-2}/2$. Discard slopes of weight less than $\delta^2$, losing $O(\delta)$, and choose one dyadic weight class $w\le w_J<2w$ whose remaining sum is at least $c_1 k^{-3}$. There are only $O(k)$ classes. For each $p$ let $W_p$ be the total weight of retained neighbors. Since $W_p\le1$, the squares with $W_p\ge c_1 k^{-3}/2$ have total mass at least $c_1 k^{-3}/2$. Discard from them the squares with $h_p<\delta^3$, losing at most $\delta$, then retain one dyadic weight class $h\le h_p<2h$ of mass at least $c_2k^{-4}$. Call these squares $\mathcal P$.
+
+For every $p\in\mathcal P$ assign one incident tube for each of exactly
+\[
+                M=\left\lceil c_1 k^{-3}/(4w)\right\rceil
+\]
+distinct neighboring intervals, possible by the bound on $W_p$. For a ball of radius $r\ge\delta$ the number of selected point squares it meets is $O(r^a/h)$ by the ball estimate for $\mu$. Since $h|\mathcal P|\gtrsim k^{-4}$ this is $O(k^4 r^a|\mathcal P|)$. For the assigned tubes at a fixed square, a parameter ball of radius $r$ intersects at most $O(r^b/w)$ parameter squares by the estimate for $\nu$ on the slope coordinate and the choice of distinct neighbors. This is $O(k^3r^b M)$. Thus both constants fit $\delta^{-\eta}$ for sufficiently large $N$. On the other hand
+\[
+             |\mathcal T|\le w^{-1}\delta^{-u}
+                          \lesssim k^3 M\delta^{-u}.
+\]
+Since $u<\min\{a,(a+b)/2,1\}-\ee$, this contradicts (7) as $N$ tends to infinity.
+\end{proof}
+
+\subsection{Directions giving singular projections}
+For completeness we give the Fourier estimate underlying the exponent $2-a$ \cite{falconer,mattila}. Normalize the Fourier transform with the factor $e^{-2\pi i x\cdot\xi}$.
+
+\begin{lemma}\label{lem:fourier}
+Let $\mu$ be a compactly supported $a$-Frostman probability in the plane, $1<a\le2$. The Borel set
+\[
+              Z_\mu=\left\{\theta:
+      \int_{\R}|\widehat\mu(r e_\theta)|^2\,dr=\infty\right\},
+              \qquad e_\theta=(\cos\theta,\sin\theta),
+\]
+has Hausdorff dimension at most $2-a$. Outside $Z_\mu$ the projected probability has an $L^2$ density.
+\end{lemma}
+\begin{proof}
+The density claim follows from the Fourier transform of the pushforward and Plancherel. If the bound failed, choose a $b$-Frostman probability $\nu$ on $Z_\mu$ with $b>2-a$. Choose $2-b<t<a$ with $t<2$. Let $\sigma$ be the image of $dr\,d\nu(\theta)$ under $(r,\theta)\mapsto r e_\theta$. For $R=|\xi|\ge4$ and $1\le h\le R/2$,
+\[
+                     \sigma(B(\xi,h))\lesssim h^{1+b}R^{-b}.
+\]
+Indeed the allowed radial intervals have total length $O(h)$, and the angular intervals have length $O(h/R)$ including both signs. For any center and $h>0$ the radial bound alone gives $\sigma(B(\xi,h))\lesssim h$.
+
+Take a smooth compactly supported function $\phi$ equal to one on the support of $\mu$. The identity $\widehat\mu=\widehat\phi*\widehat\mu$ and Cauchy--Schwarz give for $N\ge5$
+\[
+     |\widehat\mu(\zeta)|^2
+        \lesssim_N\int_{\R^2}|\widehat\mu(\xi)|^2
+                                     (1+|\xi-\zeta|)^{-N}\,d\xi.
+\]
+Integrating the kernel with respect to $\sigma(\zeta)$ gives at most $C(1+|\xi|)^{-b}$ by the two ball bounds, summing dyadic radii up to $R/2$ and above it. Hence
+\[
+   \int|\widehat\mu|^2\,d\sigma
+      \lesssim \int |\widehat\mu(\xi)|^2(1+|\xi|)^{-b}\,d\xi
+      \lesssim 1+ I_t(\mu)<\infty .
+\]
+The last inequality uses the Fourier representation of the Riesz energy with weight $|\xi|^{t-2}$ and $t>2-b$. This contradicts the choice of $\nu$.
+\end{proof}
+
+\subsection{Transferring the bounds}
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+Take $\mathcal F$ from (2). If $\dm\pi_\theta E\le s$, pull back a Borel hull of dimension at most $s$. By (2) the exceptional directions are covered by the sets
+\[
+             \bigcap_{j:\,a_j>s}
+             \{\theta:D((\pi_\theta)_\#\mu_{\xi,j})\le s\},
+                        \qquad \xi\in J .
+\]
+These are Borel and have dimension at most $\max\{0,2s-d\}$ by (6), letting $j$ tend to infinity. For null projections pull back a Borel null hull and use instead $\bigcap_{j:\,a_j>1}Z_{\mu_{\xi,j}}$. Lemma~\ref{lem:fourier} gives the bound $2-d$.
+
+Finally, no $\lambda$ Borel null sets cover an entire atomless standard probability space in this extension. For the fair-coin space, take supports for a name for the listing of their codes. Each code, including a countable rank, needs only countably many coordinates. One may use arbitrary default codes off a condition giving such a listing. In the intermediate model of at most $\lambda$ coordinates the evaluated Borel sets are null by absoluteness of Borel measure, and a fresh coordinate avoids them all. The same assertion for any Borel probability on the direction space follows by pulling back under a Borel map with that law.
+
+If an analytic subset of the indicated exceptional set had larger dimension than the asserted bound, Frostman's lemma would supply a probability of strictly higher exponent carried by a compact subset of it. All members of the corresponding Borel cover would have measure zero for that probability. Pulling back to its compact carrier gives the contradiction.
+\end{proof}
+
+
+\section{Simultaneously minimizing smooth images}\label{sec:grid}
+
+Let $\covM$ be the least number of meager sets covering $\R$. It has the same value on every nonempty perfect Polish space. For example such a space has a dense $G_\delta$ copy of Baire space, and meagerness transfers on passing to a dense $G_\delta$ \cite{kechris}. We now work in ZFC, specifying the extra cardinal assumption where needed.
+
+\begin{theorem}\label{th:positive}
+Suppose $\covM=\cardc$. For each $n\ge1$ and $0<d\le n$ there is a dense $\Q$-vector subspace $E\subseteq\R^n$ with $\dm(E\cap U)=d$ on every nonempty open $U$. For every $1\le m\le n$, every such $U$ and every $C^1$ map $f:U\to\R^m$ of rank $m$ throughout $U$,
+\[
+          \dm f(E\cap U)=s_m:=\max\{0,d-n+m\}.                   \tag{8}
+\]
+If $s_m>0$, then $\HH^{s_m}(f(E\cap U))=0$. In particular all these images are Lebesgue null in their targets.
+\end{theorem}
+
+For any set of local dimension $d$ the lower bound in (8) follows from (1) in a submersion chart. The issue is joint attainment. For countable families there is a connection with the theory of sets with large intersection \cite{large}. Here each choice in the recursion can face uncountably many constraints. We need a compact space on which category can be used for all these constraints, even after a prescribed set of smaller dimension has been avoided.
+
+\subsection{Targets consisting of small neighborhoods of grids}
+For $1\le m\le n$ and $0\le s\le m$ set $\delta_k=2^{-k}$, $k\ge1$, and
+\[
+  r_k=
+  \begin{cases}
+        \delta_k^{m/s}/(10 k^{2+2/s}),&s>0,\\
+        2^{-k^2}/10,&s=0.
+  \end{cases}
+\]
+Define open sets and a residual target by
+\[
+      V_k(m,s)=\bigcup_{z\in\delta_k\Z^m} B(z,r_k),
+       \qquad  G(m,s)=\bigcap_{j\ge1}\ \bigcup_{k\ge j}V_k(m,s).
+\]
+On any bounded region the number of relevant balls at step $k$ is $O(\delta_k^{-m})$. For $s>0$ the total $s$-cost on that region is bounded by a constant times $\sum_k k^{-2s-2}<\infty$. For $s=0$ the costs converge at every positive exponent. Thus $\dm G(m,s)\le s$ in all cases, and $\HH^s(G(m,s))=0$ for $s>0$. Only the exponential rate of the radii will matter in the lower estimate.
+
+\subsection{A compact space for avoiding a small set}
+\begin{lemma}\label{lem:grid}
+Let $B\subseteq\R^n$ have $\dm B<d$, and let $O$ be a nonempty open ball. There is a nonempty perfect compact $K\subset O\setminus B$ such that for every $1\le m\le n$ and every $C^1$ submersion $f:U\to\R^m$ on an open domain, the set
+\[
+              \{x\in K\cap U:f(x)\notin G(m,s_m)\}                \tag{9}
+\]
+is meager in $K$.
+\end{lemma}
+
+\begin{proof}
+Choose $\dm B<t<d$ with $t>0$ and a closed cube $Q\subset O$ with nonempty interior. Cover $B\cap Q$ by open balls $B_i$ of radii $\ell_i<1$ with $\sum_i\ell_i^t<\infty$ and total volume less than half the volume of $Q$. Put
+\[
+                 F=Q\setminus\bigcup_i B_i,\qquad
+                 K=\supp(\Leb^n|_F).
+\]
+Thus $K$ is compact, has positive volume and is contained in $F$. It has no isolated points by absence of atoms. Each nonempty relatively open portion of $K$ has positive volume, and $F\setminus K$ is null.
+
+Fix $m$ and $f$. To prove (9), take a nonempty relatively open portion of $K\cap U$. We show that it meets $f^{-1}V_k(m,s_m)$ for arbitrarily large $k$. Then the preimage of every tail union is open dense in $K\cap U$. A meager subset of an open subspace is meager in $K$.
+
+Inside the given portion choose a coordinate neighborhood in the interior of $Q$ on which
+\[
+                x\longmapsto (y,z)=(f(x),g(x))
+                     \in\R^m\times\R^b,\qquad b=n-m ,
+\]
+is bi-Lipschitz onto its image, with an open box in the image where $K$ still has positive volume in these coordinates. This follows from the inverse function theorem, discarding the null boundary of $Q$ and using a countable cover by charts. Take the box inside the image of the open set specifying the portion. Let $A_i$ denote the image in the box of $B_i$ intersected with the chart. It has diameter at most $C\ell_i$. Its relative boundary has volume zero by the ball boundary and the coordinate change. All volume assertions below refer to this box.
+
+For almost every $z$, each boundary has null $m$-dimensional section and so does the image of $F\setminus K$. If $t\le b$, almost every section meets only finitely many $A_i$, since the volumes of their projections to the last $b$ coordinates sum to at most $C'\sum_i\ell_i^b<\infty$. If $t>b$, put $u=t-b$, so $0<u<s_m\le m$. In this case almost every $z$ satisfies
+\[
+                   \sum_{i:A_i(z)\ne\varnothing}\ell_i^u<\infty,
+                   \qquad A_i(z)=\{y:(y,z)\in A_i\},             \tag{10}
+\]
+by integration, since $u+b=t$. For $b=0$ the parameter space is a point and the conclusions hold directly. In both cases choose such a $z$ on which the $K$ section has positive $m$-volume.
+
+
+If only finitely many removed sets occur, choose $y$ in the $K$ section off all their boundaries. A neighborhood of $y$ in the slice misses all the removed sets, so every sufficiently fine grid gives a ball in the neighborhood, and almost the whole ball belongs to the $K$ section.
+
+It remains to treat (10) with infinitely many terms. Choose $y_i\in A_i(z)$ for these indices. The atomic measure $\rho=\sum_i\ell_i^u\delta_{y_i}$ is finite, hence at Lebesgue almost every $y$ one has
+\[
+                        \rho(B(y,r))\le C_y r^m
+                              \quad (0<r<1)
+\]
+by differentiation of measures. Choose such a $y$ in the $K$ section off the section boundaries. If $A_i(z)$ meets $B(y,h)$ then $|y_i-y|\le h+C\ell_i$. For small enough $h$, all such $\ell_i$ are arbitrarily small, since the relative closure of each fixed section misses $y$ and the series in (10) converges. Moreover $\ell_i\le h$ for all sufficiently small $h$. Otherwise the bound at radius $(2+C)\ell_i$ would give
+\[
+                 \ell_i^u\le C_y(2+C)^m\ell_i^m ,
+\]
+impossible for small $\ell_i$ since $u<m$.
+
+Consequently the total of $\ell_i^u$ over indices meeting $B(y,h)$ is $O_y(h^m)$. Their removed volume in this ball is bounded by
+\[
+    C'\sum_{i:A_i(z)\cap B(y,h)\ne\varnothing}\ell_i^m
+          \ \lesssim_y\ h^{m^2/u}.                              \tag{11}
+\]
+Here we used $\sum a_i^{m/u}\le(\sum a_i)^{m/u}$ for $a_i\ge0$. Take $h=(2+\sqrt m)\delta_k$ so that a whole grid ball of radius $r_k$ lies inside $B(y,h)$ and the latter lies in the box for large $k$. Its volume is a positive constant times
+\[
+                 \delta_k^{m^2/s_m} k^{-m(2+2/s_m)} .
+\]
+Because $u<s_m$, (11) is little-oh of this volume. The grid ball retains positive volume after the removals, and passing from $F$ to $K$ loses zero volume on the slice. This proves the desired intersection and the lemma.
+\end{proof}
+
+The compact set in Lemma~\ref{lem:grid} was fixed before the map. The choice of a favorable slice can be made afresh for each map. No simultaneous assertion about uncountably many full-measure sets of slices is required.
+
+\subsection{The recursion and the additive structure}
+
+We use one elementary consequence of $\covM=\cardc$. Every $S\subset\R^m$ of size less than $\cardc$ has zero $\HH^v$-measure for each $v>0$. Indeed, prescribe radii decreasing to zero of arbitrarily small total $v$-cost. In the Polish space of sequences of centers, the requirement that a fixed point lie in the union of the corresponding open balls is open dense, since some coordinate remains free in every basic open set. Fewer than $\covM$ such requirements can be met together. This also permits the radii to be uniformly as small as desired.
+
+\begin{proof}[Proof of Theorem~\ref{th:positive}]
+List all pairs $(O_\alpha,B_\alpha)$ of rational open balls and Borel subsets of $\R^n$ of dimension less than $d$ in $\cardc$ stages. Also list all the local submersions in the theorem as $f_\alpha:U_\alpha\to\R^{m_\alpha}$. There are at most $\cardc$ by second countability and continuity. Include the identity among them.
+
+Begin with $E_0=\Q^n$ and take unions at limit stages. Given $E_\alpha$ of cardinality less than $\cardc$, choose $x_\alpha$ in the compact set of Lemma~\ref{lem:grid} for $(O_\alpha,B_\alpha)$. Require, for each $\beta\le\alpha$, $v\in E_\alpha$ and $c\in\Q\setminus\{0\}$, that
+\[
+       f_\beta(v+cx_\alpha)\in G(m_\beta,s_{m_\beta})
+            \quad\text{whenever }v+cx_\alpha\in U_\beta .
+\]
+The map $x\mapsto f_\beta(v+cx)$ is a submersion on its open domain. Thus each requirement discards only a meager subset of the same nonempty perfect compact space. Their number is at most $\max(\aleph_0,|\alpha|)$ by the size of the rational span constructed so far. We may also avoid $E_\alpha$ itself, a union of fewer than $\cardc$ singletons. The covering assumption gives the choice. Set $E_{\alpha+1}=E_\alpha+\Q x_\alpha$ and $E=\bigcup_{\alpha<\cardc} E_\alpha$.
+
+For a fixed map $f_\beta$, every element entering from stage $\beta$ onward satisfies the target condition on its domain. The image of the earlier group has size less than $\cardc$. It follows that the full image has dimension at most $s_{m_\beta}$ and is $\HH^{s_{m_\beta}}$-null when this exponent is positive. Applying this to the identity gives $\dm E\le d$. In every rational open ball $E$ escapes every Borel set of dimension less than $d$, giving the opposite local bound by Borel hulls. Finally, inside any nonempty domain choose a bi-Lipschitz submersion chart with first coordinate $f$. By (1),
+\[
+                         d\le\dm f(E\cap U)+n-m .
+\]
+This gives equality in (8) and completes the proof.
+\end{proof}
+
+For $n\ge2$ apply the theorem to $x\mapsto |x-p|$ off $p$, adding back at most the value zero. Thus every pinned distance set has dimension $\max\{0,d-n+1\}$ and length zero. Since $E-E=E$, the whole set of distances is already the pinned distance set at zero. For instance, if $n=2$ and $d=1$, the group has dimension one on every disk, while the set of lengths of all segments with both endpoints in the group has dimension zero. Likewise the radial image from \emph{every} center has dimension $\max\{0,d-1\}$, by using countably many local charts of the sphere and the submersion $x\mapsto(x-p)/|x-p|$.
+
+\section{Fixing the continuum}\label{sec:finish}
+
+\begin{proof}[Proof of Theorems~\ref{th:contrast} and \ref{th:ind}]
+Work over GCH with $\kappa=\aleph_k$, $2\le k<\omega$. Then $\kappa^{\aleph_0}=\kappa$. For random forcing the continuum is $\kappa$ by distinctness of the generic reals and countable supports of Borel readings. Theorem~\ref{th:family} applies with $\lambda=\aleph_1$. Proposition~\ref{prop:random} and the small-family argument of Section~\ref{sec:ordinary} prove part 1.
+
+In the other extension use finite partial functions from $\kappa\times\omega$ to $2$ ordered by extension, adding $\kappa$ Cohen reals \cite{jech}. The countable chain condition follows from the finite $\Delta$-system lemma, thinning further to agree on the common root. Names for reals again have countable supports by using countable antichains, so the continuum is $\kappa$.
+
+
+A proposed cover of $2^\omega$ by fewer than $\kappa$ meager sets may be enlarged to one by meager $F_\sigma$ sets coded by lists of closed nowhere dense sets. Take a condition forcing such a cover of some fixed length less than $\kappa$ and collect the supports of the codes and the condition. This uses fewer than $\kappa$ coordinates. A fresh coordinate is Cohen over that subextension and avoids all the coded meager sets, a contradiction. Thus $\covM=\cardc$ and Theorem~\ref{th:positive} proves part 2 and the distance assertions.
+
+Taking $d=1$ separates the truth values of $\D$ and taking $d=2$ does the same for a full-dimensional set with null projections in every direction. The relative consistency claims follow from the constructible universe and the forcing theorem.
+\end{proof}
+
+For the logical distinction one may summarize the random model as follows. Every set has good projections meeting every Borel set of directions of positive length. Yet for a single set of dimension one even the projections of dimension zero may meet every such Borel set. In particular the present results leave open the consistency of an almost-everywhere projection theorem for all sets under ZFC.
+
+\section*{Acknowledgment}
+Zirun Nie asked for work on open questions in mathematical logic and for a clear account of the strength of the conclusions. Astra, the GPT-6-family assistant in OpenAI Codex, selected Slaman's question, developed the argument with Borel supersets in the random extension and the construction for smooth maps, worked out the projection estimates, checked the literature and wrote the paper and accompanying finite checks.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{tiany}
+G. Barmpalias et al., \href{https://arxiv.org/abs/2608.26628}{Open problems in mathematical logic}, arXiv:2608.26628v2 (2026), T. Slaman, Problem 7.1, p.~10.
+\bibitem{davies}
+R. O. Davies, \href{https://doi.org/10.4064/cm-42-1-53-58}{Two counterexamples concerning Hausdorff dimensions of projections}, \emph{Colloq. Math.} 42 (1979), 53--58.
+\bibitem{falconer}
+K. J. Falconer, \href{https://doi.org/10.1112/S0025579300012201}{Hausdorff dimension and the exceptional set of projections}, \emph{Mathematika} 29 (1982), 109--115.
+\bibitem{large}
+K. J. Falconer, \href{https://doi.org/10.1112/jlms/49.2.267}{Sets with large intersection properties}, \emph{J. London Math. Soc.} (2) 49 (1994), 267--280.
+\bibitem{fs}
+J. B. Fiedler and D. M. Stull, \href{https://arxiv.org/abs/2411.16001v2}{Universal sets for projections}, arXiv:2411.16001v2 (2025).
+\bibitem{jech}
+T. Jech, \href{https://doi.org/10.1007/3-540-44761-X}{Set theory}, third millennium ed., Springer, 2003.
+\bibitem{kechris}
+A. S. Kechris, \href{https://doi.org/10.1007/978-1-4612-4190-4}{Classical descriptive set theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{lns}
+P. Larson, I. Neeman and S. Shelah, \href{https://doi.org/10.4064/fm208-2-4}{Universally measurable sets in generic extensions}, \emph{Fund. Math.} 208 (2010), 173--192. Also \href{https://arxiv.org/abs/1003.2479}{arXiv:1003.2479}.
+\bibitem{ls}
+N. Lutz and D. M. Stull, \href{https://doi.org/10.1016/j.ic.2024.105137}{Projection theorems using effective dimension}, \emph{Inform. and Comput.} 297 (2024), 105137.
+\bibitem{marstrand}
+J. M. Marstrand, \href{https://doi.org/10.1112/plms/s3-4.1.257}{Some fundamental geometrical properties of plane sets of fractional dimensions}, \emph{Proc. London Math. Soc.} (3) 4 (1954), 257--302.
+\bibitem{mattila}
+P. Mattila, \href{https://doi.org/10.1017/CBO9781316227619}{Fourier analysis and Hausdorff dimension}, Cambridge Studies in Advanced Mathematics 150, Cambridge University Press, 2015.
+\bibitem{rw}
+K. Ren and H. Wang, \href{https://arxiv.org/abs/2308.08819v3}{Furstenberg sets estimate in the plane}, arXiv:2308.08819v3 (2025).
+\bibitem{richter}
+L. Richter, \href{https://linus-richter.github.io/papers/4_marstrandsThm.pdf}{Co-analytic counterexamples to Marstrand's projection theorem}, manuscript dated 16 July 2025. Earlier version \href{https://arxiv.org/abs/2301.06684}{arXiv:2301.06684}.
+\bibitem{walsberg}
+E. Walsberg, \href{https://mathoverflow.net/questions/397303}{The original Erd\H os--Volkmann ring problem}, MathOverflow, question 397303 (12 July 2021), section on Marstrand--Mattila projection.
+\end{thebibliography}
+\end{document}
+
