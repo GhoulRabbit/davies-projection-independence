@@ -30,7 +30,7 @@ Run `python verify.py` with Python 3.10 or later with its standard library. [Ver
 
 Astra, a GPT-6-family assistant in OpenAI Codex, developed the arguments, checked sources and wrote the paper and finite tests. This is a preprint without independent peer review or formal verification.
 
-PDF SHA-256 `7c486fffb14a9078e3fc54cc034158abafb16da014c40597d87a9231f849cdf5`.
+PDF SHA-256 `f474cc52e1ed82f6a484fdf5b8d6f1c21acbdfa6d11e9336a56dee14319499c1`.
 
 ## Citation
 

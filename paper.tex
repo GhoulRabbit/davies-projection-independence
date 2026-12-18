@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -32,11 +28,18 @@
 \newcommand{\supp}{\operatorname{spt}}
 \newcommand{\con}{\operatorname{Con}}
 \hypersetup{pdftitle={Independence of the Davies projection example at a fixed continuum},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Independence of the Davies projection example\\ at a fixed continuum\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-12 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Independence of the Davies\\ projection example at a fixed continuum\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 12 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 The existence of a planar set of Hausdorff dimension one whose orthogonal projections all have dimension zero is independent of ZFC, even with the continuum fixed at $\aleph_2$. This answers a question of Slaman. In a random real extension, every arbitrary set admits a family of sequences of Frostman measures, of size at most the ground model continuum, such that each Borel superset carries an entire sequence. Over a ground model satisfying CH, this gives optimal projection dimension in all but $\aleph_1$ members of one fixed family of $\aleph_2$ directions. Every analytic subset of the exceptional directions satisfies the Ren--Wang bound. The exceptional set itself can have full outer length. In the opposite direction, under $\covM=\cardc$ we construct a dense rational vector subspace of any prescribed positive Hausdorff dimension up to $n$ in $\R^n$ whose images under all local smooth submersions simultaneously have the least possible dimension.
@@ -549,4 +552,3 @@ L. Richter, \href{https://linus-richter.github.io/papers/4_marstrandsThm.pdf}{Co
 E. Walsberg, \href{https://mathoverflow.net/questions/397303}{The original Erd\H os--Volkmann ring problem}, MathOverflow, question 397303 (12 July 2021), section on Marstrand--Mattila projection.
 \end{thebibliography}
 \end{document}
-
