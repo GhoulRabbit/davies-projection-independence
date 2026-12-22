@@ -44,7 +44,7 @@
 \noindent\textbf{Abstract.}
 The existence of a planar set of Hausdorff dimension one whose orthogonal projections all have dimension zero is independent of ZFC, even with the continuum fixed at $\aleph_2$. This answers a question of Slaman. In a random real extension, every arbitrary set admits a family of sequences of Frostman measures, of size at most the ground model continuum, such that each Borel superset carries an entire sequence. Over a ground model satisfying CH, this gives optimal projection dimension in all but $\aleph_1$ members of one fixed family of $\aleph_2$ directions. Every analytic subset of the exceptional directions satisfies the Ren--Wang bound. The exceptional set itself can have full outer length. In the opposite direction, under $\covM=\cardc$ we construct a dense rational vector subspace of any prescribed positive Hausdorff dimension up to $n$ in $\R^n$ whose images under all local smooth submersions simultaneously have the least possible dimension.
 
-\section{Two models with the same continuum}
+\section{Independence of the projection problem at fixed continuum}
 
 Can a set of dimension one lose its entire dimension in every direction? Write $\dm$ for Hausdorff dimension, $\HH^s$ for Hausdorff outer measure, and $\pi_\theta x=x\cdot(\cos\theta,\sin\theta)$ for projection in direction $\theta\in[0,\pi)$. Consider the sentence
 \[
@@ -94,7 +94,7 @@ follows by covering the product of a ball of radius $r<1$ with a bounded box by 
 Walsberg \cite{walsberg} also asks about a planar set of dimension two with null projections in every direction and the role of CH. Theorem~\ref{th:contrast} gives independence for that assertion as well. His broader question about the almost-everywhere theorem requires a distinction. In our random model there is a set of dimension one for which both the zero-dimensional directions and the dimension-preserving directions have full outer length. Thus the failure of $\D$ there coexists with failure of the almost-everywhere statement for arbitrary sets.
 
 
-\subsection*{What replaces a measure on the set}
+\subsection*{Substitutes for Frostman measures on arbitrary sets}
 
 Frostman's lemma for Borel sets supplies a probability measure $\mu$ with $\mu(B(x,r))\le C r^a$ for any positive $a$ below the dimension. Call such a probability an $a$-Frostman measure. An arbitrary set of positive dimension may have no compact subset of positive dimension. Nevertheless, its Borel supersets all have large dimension. The issue is to prepare the measures \emph{before} seeing the superset.
 
@@ -152,7 +152,7 @@ where the second measure algebra is computed in the intermediate model. This is 
 For specificity, in each countable Borel class we can use real parameters with a fixed Borel evaluation relation in the parameter and point. Start with enumerations of basic open sets and iterate complementation and countable unions along countable ordinals. At a limit, countably many lower ranks suffice, with their indices included in the code. Invalid syntactic choices may be assigned the empty set. This supplies total parametrizations covering all Borel sets, indexed by $\alpha<\omega_1$, with each evaluation Borel. We will also use absoluteness of inclusion between two coded Borel sets. Noninclusion is nonemptiness of a coded Borel difference. Its standard representation as the projection of a closed set reduces emptiness to well-foundedness of a countable tree, preserved by the ground model rank function.
 
 
-\subsection{Keeping witnesses in the intermediate model}
+\subsection{Preservation of witnesses in the intermediate model}
 
 Fix a name $\dot E$ for a subset of $\R^n$. All choices of supports in the next lemma are made in $V$. By a name supported on $I$ for a point or a code we mean a Borel reading as above using only the coordinates in $I$.
 
@@ -267,7 +267,7 @@ Every set $A$ has a Borel superset of the same Hausdorff dimension. Take the int
 
 One may take $n=2,m=1$ to obtain $\neg\D$. For that conclusion alone even the density part of Lemma~\ref{lem:energy} is unnecessary. In higher dimensions a subfamily of $\lambda^+$ of the coordinate $m$-planes works for all sets at once whenever $\kappa\ge\lambda^+$. The exceptional indices may depend on the set.
 
-\subsection{How many directions are needed?}
+\subsection{Cardinality bounds for families of directions}
 
 For the rest of this section the ground model satisfies CH. We record first the classical short construction under CH. Let $G\subseteq\R$ be a dense $G_\delta$ of dimension zero, obtained by covering the rationals by open intervals of arbitrarily small $1/j$-cost and intersecting over $j$ with costs tending to zero. Enumerate the directions as $\theta_\alpha$ and the Borel sets in the plane of dimension less than one as $B_\alpha$, for $\alpha<\omega_1$. At stage $\alpha$ choose
 \[
@@ -518,7 +518,7 @@ Taking $d=1$ separates the truth values of $\D$ and taking $d=2$ does the same f
 For the logical distinction one may summarize the random model as follows. Every set has good projections meeting every Borel set of directions of positive length. Yet for a single set of dimension one even the projections of dimension zero may meet every such Borel set. In particular the present results leave open the consistency of an almost-everywhere projection theorem for all sets under ZFC.
 
 \section*{Acknowledgment}
-Zirun Nie asked for work on open questions in mathematical logic and for a clear account of the strength of the conclusions. Astra, the GPT-6-family assistant in OpenAI Codex, selected Slaman's question, developed the argument with Borel supersets in the random extension and the construction for smooth maps, worked out the projection estimates, checked the literature and wrote the paper and accompanying finite checks.
+I asked for work on open questions in mathematical logic and for a clear account of the strength of the conclusions. Astra, an AI assistant from OpenAI, selected Slaman's question, developed the argument with Borel supersets in the random extension and the construction for smooth maps, worked out the projection estimates, checked the literature and wrote the paper and accompanying finite checks. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \raggedright
